@@ -3,6 +3,12 @@ project(C_APP LANGUAGES C)
 
 find_package(GEOS REQUIRED CONFIG)
 
+# Needed for MSVC
+set_target_properties(GEOS::geos_c PROPERTIES
+  MAP_IMPORTED_CONFIG_MINSIZEREL Release
+  MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+)
+
 include(CMakePrintHelpers)
 cmake_print_properties(
   TARGETS GEOS::geos_c
