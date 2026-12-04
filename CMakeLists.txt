@@ -525,14 +525,19 @@ export(TARGETS ryu geos geos_c geos_cxx_flags geos_developer_cxx_flags
 # Install and export targets - support 'make install' or equivalent
 #-----------------------------------------------------------------------------
 
+set(INCLUDE_INSTALL_DIR "${CMAKE_INSTALL_INCLUDEDIR}"
+  CACHE PATH "Location of header files" )
+
+configure_package_config_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/cmake/geos-config.cmake.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/geos-config.cmake"
+  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/GEOS
+  PATH_VARS INCLUDE_INSTALL_DIR)
+
 write_basic_package_version_file(
   "${CMAKE_CURRENT_BINARY_DIR}/geos-config-version.cmake"
   VERSION ${GEOS_VERSION}
   COMPATIBILITY AnyNewerVersion)
-
-configure_file("${CMAKE_CURRENT_SOURCE_DIR}/cmake/geos-config.cmake"
-  "${CMAKE_CURRENT_BINARY_DIR}/geos-config.cmake"
-  COPYONLY)
 
 install(TARGETS geos geos_cxx_flags
   EXPORT geos-targets

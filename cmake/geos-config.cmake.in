@@ -8,4 +8,11 @@
 # by the Free Software Foundation.
 # See the COPYING file for more information.
 ################################################################################
+
+@PACKAGE_INIT@
+
 include("${CMAKE_CURRENT_LIST_DIR}/geos-targets.cmake")
+
+set_and_check(GEOS_INCLUDE_DIR "@PACKAGE_INCLUDE_INSTALL_DIR@")
+
+check_required_components(GEOS)
